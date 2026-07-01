@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой профиль - Playnica</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Дополнительные стили для нового макета профиля */
+        .profile-columns {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .profile-left-column {
+            background: #333333;
+            border-radius: var(--radius-xl);
+            border: 2px solid #444444;
+            padding: 2rem;
+            height: fit-content;
+        }
+        
+        .profile-right-column {
+            background: #333333;
+            border-radius: var(--radius-xl);
+            border: 2px solid #444444;
+            padding: 2rem;
+        }
+        
+        .guest-message {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: var(--radius-lg);
+            background: rgba(140, 193, 233, 0.1);
+            border: 2px solid #8CC1E9;
+        }
+        
+        .guest-content h3 {
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .guest-content p {
+            color: #8C8C8C;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .guest-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 250px;
+            margin: 0 auto;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .profile-columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-left-column {
+                order: 2;
+            }
+            
+            .profile-right-column {
+                order: 1;
+            }
+        }
+        .profile-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.profile-main-content {
+    background: #333333;
+    border-radius: var(--radius-xl);
+    border: 2px solid #444444;
+    padding: 2rem;
+}
+
+.welcome-banner {
+    background: rgba(140, 193, 233, 0.1);
+    border: 2px solid #8CC1E9;
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <span>Playnica</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"> Главная</a>
+                <a href="catalog.html" class="nav-link">Каталог</a>
+                <a href="sell.html" class="nav-link">Продать</a>
+                <a href="orders.html" class="nav-link">Заказы</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+                <a href="admin.html" class="nav-link admin-only">Админ</a>
+                <a href="support.html" class="nav-link">Поддержка</a>
+<div class="auth-buttons">
+    <button id="loginBtn" class="btn btn-outline">
+        <a href="auth/login.html" class="nav-link">
+    <i class="fas fa-key"></i> Вход
+        </a>
+    </button>
+     <button id="logoutBtn" class="btn btn-danger" style="display: none;">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Выход</span>
+    </button>
+</div>
+           </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+    <div class="profile-header">
+        <div class="container">
+            <h1><i class="fas fa-user-circle"></i> Мой профиль</h1>
+            <p>Управление вашим аккаунтом и настройками</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="profile-layout">
+            <!-- Сайдбар профиля -->
+            <aside class="profile-sidebar">
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profile-username">Гость</h2>
+                        <p class="profile-email" id="profile-email">Не авторизован</p>
+                        <span class="profile-badge" id="profile-role">Гость</span>
+                    </div>
+                </div>
+                
+                <nav class="profile-menu">
+                    <a href="#overview" class="profile-menu-item active" data-tab="overview-tab">
+                        <i class="fas fa-home"></i>
+                        <span>Обзор</span>
+                    </a>
+                    <a href="#settings" class="profile-menu-item" data-tab="settings-tab">
+                        <i class="fas fa-cog"></i>
+                        <span>Настройки</span>
+                    </a>
+                    <a href="#balance" class="profile-menu-item" data-tab="balance-tab">
+                        <i class="fas fa-wallet"></i>
+                        <span>Баланс</span>
+                    </a>
+                    <a href="#security" class="profile-menu-item" data-tab="security-tab">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Безопасность</span>
+                    </a>
+                    <a href="#notifications" class="profile-menu-item" data-tab="notifications-tab">
+                        <i class="fas fa-bell"></i>
+                        <span>Уведомления</span>
+                    </a>
+                </nav>
+                
+                <div class="profile-stats">
+                    <h3><i class="fas fa-trophy"></i> Статистика</h3>
+                    <div class="stat-item">
+                        <span>На сайте:</span>
+                        <span id="member-since">0 дней</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Рейтинг:</span>
+                        <span id="user-rating">0.0 ★</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Сделок:</span>
+                        <span id="total-deals">0</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Основной контент профиля -->
+            <div class="profile-main-content">
+                <!-- Вкладка Обзор -->
+                <div id="overview-tab" class="profile-tab active">
+                    <div class="welcome-banner" id="welcome-banner">
+                        <div class="welcome-content">
+                            <h3>Добро пожаловать, <span id="welcome-name">admin</span>!</h3>
+                            <p>Управляйте своими покупками, продажами и настройками аккаунта</p>
+                        </div>
+                        <div class="welcome-actions">
+                            <a href="catalog.html" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i> Купить аккаунт
+                            </a>
+                            <a href="sell.html" class="btn btn-outline">
+                                <i class="fas fa-plus-circle"></i> Продать аккаунт
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="quick-stats">
+                        <div class="quick-stat">
+                            <div class="stat-icon balance">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div>
+                                <h4>Баланс</h4>
+                                <p class="stat-value" id="quick-balance">$1000.00</p>
+                            </div>
+                            <button onclick="openDepositModal()" class="stat-action">Пополнить →</button>
+                        </div>
+                        
+                        <div class="quick-stat">
+                            <div class="stat-icon purchases">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div>
+                                <h4>Покупки</h4>
+                                <p class="stat-value" id="quick-purchases">0</p>
+                            </div>
+                            <a href="orders.html" class="stat-action">Смотреть →</a>
+                        </div>
+                        
+                        <div class="quick-stat">
+                            <div class="stat-icon sales">
+                                <i class="fas fa-upload"></i>
+                            </div>
+                            <div>
+                                <h4>Продажи</h4>
+                                <p class="stat-value" id="quick-sales">0</p>
+                            </div>
+                            <a href="orders.html" class="stat-action">Смотреть →</a>
+                        </div>
+                        
+                        <div class="quick-stat">
+                            <div class="stat-icon rating">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div>
+                                <h4>Рейтинг</h4>
+                                <p class="stat-value" id="quick-rating">5.0</p>
+                            </div>
+                            <span class="stat-action">★</span>
+                        </div>
+                    </div>
+
+                    <!-- История транзакций -->
+                    <div class="center-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-history"></i> История транзакций</h3>
+                        </div>
+                        
+                        <div class="transactions-container">
+                            <div class="transactions-table" id="transactions-table">
+                                <div class="empty-state">
+                                    <i class="fas fa-history"></i>
+                                    <h4>Нет транзакций</h4>
+                                    <p>У вас пока нет истории транзакций</p>
+                                    <button onclick="openDepositModal()" class="btn btn-primary">
+                                        <i class="fas fa-plus"></i> Пополнить баланс
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+               <!-- Купленные аккаунты -->
+<div class="center-section">
+    <div class="section-header">
+        <h3><i class="fas fa-gamepad"></i> Мои аккаунты</h3>
+    </div>
+    
+    <div class="purchased-accounts-container" id="purchased-accounts-list">
+        <div class="empty-state">
+            <i class="fas fa-gamepad"></i>
+            <h4>У вас пока нет купленных аккаунтов</h4>
+            <p>Перейдите в <a href="catalog.html">каталог</a>, чтобы приобрести аккаунт</p>
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+    </div>
+</main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Playnica</h3>
+                    <p>Безопасная платформа для покупки и продажи игровых аккаунтов</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="sell.html">Продать аккаунт</a></li>
+                        <li><a href="support.html">Поддержка</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> Playnica.com</li>
+                        <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                        <li><i class="fas fa-clock"></i> Поддержка 24/7</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social-links">
+                        <a href="https://web.telegram.org/a/"><i class="fab fa-telegram"></i></a>
+                        <a href="https://vk.com/feed"><i class="fab fa-vk"></i></a>
+                        <a href="https://discord.com/"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Playnica. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+
+    <div id="deposit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Пополнение баланса</h2>
+            <form id="deposit-form">
+                <div class="form-group">
+                    <label for="deposit-amount-input">Сумма пополнения ($)</label>
+                    <input type="number" id="deposit-amount-input" 
+                           class="form-control" min="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Способ оплаты</label>
+                    <div class="payment-methods">
+                        <label class="payment-method">
+                            <input type="radio" name="payment-method" value="card" checked>
+                            <div class="method-card">
+                                <i class="fab fa-cc-visa"></i>
+                                <span>Банковская карта</span>
+                            </div>
+                        </label>
+                        <label class="payment-method">
+                            <input type="radio" name="payment-method" value="qiwi">
+                            <div class="method-card">
+                                <i class="fas fa-wallet"></i>
+                                <span>QIWI</span>
+                            </div>
+                        </label>
+                        <label class="payment-method">
+                            <input type="radio" name="payment-method" value="crypto">
+                            <div class="method-card">
+                                <i class="fab fa-bitcoin"></i>
+                                <span>Криптовалюта</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    Перейти к оплате
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="password-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Изменение пароля</h2>
+            <form id="password-form">
+                <div class="form-group">
+                    <label for="current-password">Текущий пароль</label>
+                    <input type="password" id="current-password" 
+                           class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="new-password">Новый пароль</label>
+                    <input type="password" id="new-password" 
+                           class="form-control" required>
+                    <small class="form-hint">Минимум 8 символов</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm-password">Подтвердите новый пароль</label>
+                    <input type="password" id="confirm-password" 
+                           class="form-control" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    Изменить пароль
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Скрипт для переключения вкладок профиля
+        document.addEventListener('DOMContentLoaded', function() {
+            // Переключение вкладок в меню профиля
+            const menuItems = document.querySelectorAll('.profile-menu-item');
+            const tabs = document.querySelectorAll('.profile-tab');
+            
+            menuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Убираем активный класс у всех элементов меню
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    // Добавляем активный класс текущему элементу
+                    this.classList.add('active');
+                    
+                    // Скрываем все вкладки
+                    tabs.forEach(tab => tab.classList.remove('active'));
+                    
+                    // Показываем выбранную вкладку
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Проверка авторизации
+            checkAuth();
+            
+            // Открытие модальных окон авторизации
+            window.showAuthModal = function(type) {
+                const modal = document.getElementById('auth-modal');
+                modal.style.display = 'block';
+                
+                const loginTab = document.querySelector('[data-tab="login"]');
+                const registerTab = document.querySelector('[data-tab="register"]');
+                const loginForm = document.getElementById('login-form');
+                const registerForm = document.getElementById('register-form');
+                
+                if (type === 'login') {
+                    loginTab.classList.add('active');
+                    registerTab.classList.remove('active');
+                    loginForm.classList.add('active');
+                    registerForm.classList.remove('active');
+                } else {
+                    registerTab.classList.add('active');
+                    loginTab.classList.remove('active');
+                    registerForm.classList.add('active');
+                    loginForm.classList.remove('active');
+                }
+            };
+            
+            // Закрытие модальных окон
+            document.querySelectorAll('.close-modal').forEach(closeBtn => {
+                closeBtn.addEventListener('click', function() {
+                    this.closest('.modal').style.display = 'none';
+                });
+            });
+            
+            // Закрытие модального окна при клике вне его
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                }
+            });
+        });
+        
+        function checkAuth() {
+            // Здесь должна быть логика проверки авторизации
+            // Временно показываем панель гостя
+            const isAuthenticated = false; // Измените на true для теста авторизованного пользователя
+            
+            if (isAuthenticated) {
+                document.getElementById('guest-message').style.display = 'none';
+                document.getElementById('welcome-banner').style.display = 'flex';
+                // Здесь можно загрузить данные пользователя
+            } else {
+                document.getElementById('guest-message').style.display = 'block';
+                document.getElementById('welcome-banner').style.display = 'none';
+            }
+        }
+        
+        function openDepositModal() {
+            document.getElementById('deposit-modal').style.display = 'block';
+        }
+        
+        function openPasswordModal() {
+            document.getElementById('password-modal').style.display = 'block';
+        }
+        
+        function openWithdrawModal() {
+            alert('Функция вывода средств в разработке');
+        }
+        
+        function showSessions() {
+            alert('Просмотр активных сессий в разработке');
+        }
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>

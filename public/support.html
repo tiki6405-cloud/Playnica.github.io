@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поддержка - Playnica</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <span>Playnica</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"> Главная</a>
+                <a href="catalog.html" class="nav-link">Каталог</a>
+                <a href="sell.html" class="nav-link">Продать</a>
+                <a href="orders.html" class="nav-link">Заказы</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+                <a href="admin.html" class="nav-link admin-only">Админ</a>
+                <a href="support.html" class="nav-link">Поддержка</a>
+<div class="auth-buttons">
+    <button id="loginBtn" class="btn btn-outline">
+        <a href="auth/login.html" class="nav-link">
+    <i class="fas fa-key"></i> Вход
+        </a>
+    </button>
+     <button id="logoutBtn" class="btn btn-danger" style="display: none;">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Выход</span>
+    </button>
+</div>
+           </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="support-header">
+            <div class="container">
+                <h1><i class="fas fa-headset"></i> Центр поддержки</h1>
+                <p>Мы здесь, чтобы помочь вам с любыми вопросами</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="support-layout">
+                <!-- Боковая панель -->
+                <aside class="support-sidebar">
+                    <div class="support-stats">
+                        <div class="stat-card support">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Время ответа</h4>
+                                <p>Менее 10 минут</p>
+                            </div>
+                        </div>
+                        <div class="stat-card support">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Удовлетворенность</h4>
+                                <p>98% положительных отзывов</p>
+                            </div>
+                        </div>
+                        <div class="stat-card support">
+                            <i class="fas fa-headset"></i>
+                            <div>
+                                <h4>Онлайн поддержка</h4>
+                                <p>24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="support-content">
+                    <div id="faq-tab" class="support-tab active">
+                        <h2 class="tab-title">Часто задаваемые вопросы</h2>
+                        <div class="faq-list">
+                            <div class="faq-item" data-category="buying">
+                                <div class="faq-question">
+                                    <h3>Как купить аккаунт?</h3>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Чтобы купить аккаунт:</p>
+                                    <ol>
+                                        <li>Зарегистрируйтесь на сайте</li>
+                                        <li>Найдите подходящий аккаунт в каталоге</li>
+                                        <li>Нажмите "Купить" на странице аккаунта</li>
+                                        <li>Оплатите заказ удобным способом</li>
+                                        <li>Получите данные для входа в личном кабинете</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <div class="faq-item" data-category="selling">
+                                <div class="faq-question">
+                                    <h3>Как продать аккаунт?</h3>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Процесс продажи аккаунта:</p>
+                                    <ol>
+                                        <li>Перейдите в раздел "Продать аккаунт"</li>
+                                        <li>Заполните форму с информацией об аккаунте</li>
+                                        <li>Укажите цену и описание</li>
+                                        <li>Отправьте на модерацию (1-2 часа)</li>
+                                        <li>После одобрения аккаунт появится в каталоге</li>
+                                        <li>Получите оплату после продажи</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <div class="faq-item" data-category="security">
+                                <div class="faq-question">
+                                    <h3>Насколько безопасны сделки?</h3>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Мы обеспечиваем полную безопасность сделок:</p>
+                                    <ul>
+                                        <li>Все продавцы проходят проверку</li>
+                                        <li>Аккаунты проверяются модераторами</li>
+                                        <li>Система гарантий и возвратов</li>
+                                        <li>Защищенные платежи через проверенные системы</li>
+                                        <li>Поддержка 24/7 для решения споров</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="faq-item" data-category="payment">
+                                <div class="faq-question">
+                                    <h3>Какие способы оплаты доступны?</h3>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Мы принимаем следующие способы оплаты:</p>
+                                    <div class="payment-methods-list">
+                                        <div class="payment-method">
+                                            <i class="fab fa-cc-visa"></i>
+                                            <span>Банковские карты (Visa, Mastercard, Мир)</span>
+                                        </div>
+                                        <div class="payment-method">
+                                            <i class="fas fa-wallet"></i>
+                                            <span>Электронные кошельки (QIWI, ЮMoney, PayPal)</span>
+                                        </div>
+                                        <div class="payment-method">
+                                            <i class="fas fa-mobile-alt"></i>
+                                            <span>Мобильные платежи</span>
+                                        </div>
+                                        <div class="payment-method">
+                                            <i class="fab fa-bitcoin"></i>
+                                            <span>Криптовалюта (BTC, ETH, USDT)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="faq-item" data-category="technical">
+                                <div class="faq-question">
+                                    <h3>Что делать, если не получается войти в купленный аккаунт?</h3>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Если возникли проблемы с доступом:</p>
+                                    <ol>
+                                        <li>Убедитесь, что правильно скопировали логин и пароль</li>
+                                        <li>Проверьте, не включен ли Caps Lock</li>
+                                        <li>Попробуйте использовать другой браузер</li>
+                                        <li>Если проблема не решена, немедленно откройте спор через личный кабинет</li>
+                                        <li>Наши модераторы помогут решить проблему в течение 24 часов</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <div class="faq-item" data-category="selling">
+                                <div class="faq-question">
+                                    <h3>Когда я получу деньги за проданный аккаунт?</h3>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Выплаты производятся следующим образом:</p>
+                                    <ul>
+                                        <li>Деньги зачисляются на ваш баланс сразу после успешной продажи</li>
+                                        <li>Минимальная сумма для вывода: $10</li>
+                                        <li>Выплаты осуществляются в течение 24 часов после запроса</li>
+                                        <li>Комиссия системы: 10% от суммы продажи</li>
+                                        <li>Доступные способы вывода: банковская карта, QIWI, ЮMoney, криптовалюта</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-contact-cta">
+                            <h3>Не нашли ответ на свой вопрос?</h3>
+                            <p>Наша служба поддержки готова помочь вам 24/7</p>
+                            <button class="btn btn-primary" data-tab="contact">
+                                <i class="fas fa-comments"></i> Связаться с поддержкой
+                            </button>
+                        </div>
+                    </div>
+
+                    
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Playnica</h3>
+                    <p>Безопасная платформа для покупки и продажи игровых аккаунтов</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="sell.html">Продать аккаунт</a></li>
+                        <li><a href="support.html">Поддержка</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> Playnica.com</li>
+                        <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                        <li><i class="fas fa-clock"></i> Поддержка 24/7</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social-links">
+                        <a href="https://web.telegram.org/a/"><i class="fab fa-telegram"></i></a>
+                        <a href="https://vk.com/feed"><i class="fab fa-vk"></i></a>
+                        <a href="https://discord.com/"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Playnica. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+    <div id="chat-modal" class="modal">
+        <div class="modal-content chat-modal">
+            <div class="chat-header">
+                <h3><i class="fas fa-headset"></i> Онлайн-чат поддержки</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <div class="chat-message bot">
+                    <div class="message-content">
+                        <p>Здравствуйте! Меня зовут Алексей, я ваш помощник. Чем могу помочь?</p>
+                        <span class="message-time">10:30</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" id="chat-input" placeholder="Введите ваше сообщение...">
+                <button id="send-chat-btn" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="emergency-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-exclamation-triangle"></i> Срочная помощь</h2>
+            <div class="emergency-content">
+                <p>Для получения срочной помощи:</p>
+                <div class="emergency-contacts">
+                    <div class="emergency-contact">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Горячая линия</h4>
+                            <a href="tel:+79991234567" class="phone-link">+7 (999) 123-45-67</a>
+                            <small>Круглосуточно</small>
+                        </div>
+                    </div>
+                    <div class="emergency-contact">
+                        <i class="fab fa-telegram"></i>
+                        <div>
+                            <h4>Telegram для экстренных случаев</h4>
+                            <a href="https://t.me/gameaccounts_emergency" class="contact-link">
+                                @gameaccounts_emergency
+                            </a>
+                            <small>Только для срочных проблем</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="emergency-note">
+                    <p><strong>Важно:</strong> Пожалуйста, используйте эти контакты только в экстренных случаях:</p>
+                    <ul>
+                        <li>Мошенничество с вашим аккаунтом</li>
+                        <li>Критические технические проблемы</li>
+                        <li>Срочные вопросы по крупным сделкам</li>
+                        <li>Проблемы с безопасностью</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const parentItem = this.closest('.faq-item');
+                    const answer = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    // Закрываем все остальные открытые вопросы
+                    document.querySelectorAll('.faq-item.active').forEach(item => {
+                        if (item !== parentItem) {
+                            item.classList.remove('active');
+                            item.querySelector('.faq-answer').style.display = 'none';
+                            item.querySelector('.faq-question i').classList.remove('fa-chevron-up');
+                            item.querySelector('.faq-question i').classList.add('fa-chevron-down');
+                        }
+                    });
+                    
+                    // Переключаем текущий вопрос
+                    parentItem.classList.toggle('active');
+                    
+                    if (parentItem.classList.contains('active')) {
+                        answer.style.display = 'block';
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    } else {
+                        answer.style.display = 'none';
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    }
+                });
+            });
+            
+            // Открываем первый вопрос по умолчанию
+            if (faqQuestions.length > 0) {
+                const firstItem = faqQuestions[0].closest('.faq-item');
+                const firstAnswer = faqQuestions[0].nextElementSibling;
+                const firstIcon = faqQuestions[0].querySelector('i');
+                
+                firstItem.classList.add('active');
+                firstAnswer.style.display = 'block';
+                firstIcon.classList.remove('fa-chevron-down');
+                firstIcon.classList.add('fa-chevron-up');
+            }
+        });
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>

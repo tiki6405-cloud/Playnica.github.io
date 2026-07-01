@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продать аккаунт - Playnica</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+   <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <span>Playnica</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"> Главная</a>
+                <a href="catalog.html" class="nav-link">Каталог</a>
+                <a href="sell.html" class="nav-link">Продать</a>
+                <a href="orders.html" class="nav-link">Заказы</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+                <a href="admin.html" class="nav-link admin-only">Админ</a>
+                <a href="support.html" class="nav-link">Поддержка</a>
+<div class="auth-buttons">
+    <button id="loginBtn" class="btn btn-outline">
+        <a href="auth/login.html" class="nav-link">
+    <i class="fas fa-key"></i> Вход
+        </a>
+    </button>
+     <button id="logoutBtn" class="btn btn-danger" style="display: none;">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Выход</span>
+    </button>
+</div>
+           </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="sell-header">
+            <div class="container">
+                <h1>Продайте свой игровой аккаунт</h1>
+                <p>Зарабатывайте на своих достижениях в играх. Быстрая продажа и гарантированная оплата.</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="sell-steps">
+                <div class="step-indicator">
+                    <div class="step active">
+                        <div class="step-circle">1</div>
+                        <span>Заполнение данных</span>
+                    </div>
+                    <div class="step">
+                        <div class="step-circle">2</div>
+                        <span>Проверка</span>
+                    </div>
+                    <div class="step">
+                        <div class="step-circle">3</div>
+                        <span>Публикация</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sell-form-container">
+                <form id="sell-form" class="sell-form">
+                    <div class="form-section">
+                        <h2><i class="fas fa-gamepad"></i> Информация об игре</h2>
+                        
+                        <div class="form-group">
+                            <label for="game-select">Выберите игру *</label>
+                            <select id="game-select" required class="form-control">
+    <option value="">Выберите игру</option>
+    <option value="VALORANT">VALORANT</option>
+    <option value="Counter-Strike 2">Counter-Strike 2</option>
+    <option value="Dota 2">Dota 2</option>
+    <option value="Genshin Impact">Genshin Impact</option>
+    <option value="World of Tanks">World of Tanks</option>
+</select>
+                            <small class="form-hint">Если вашей игры нет в списке, свяжитесь с поддержкой</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="account-title">Название предложения *</label>
+                            <input type="text" id="account-title" required class="form-control" 
+                                   placeholder="Например: Аккаунт CS:GO Global Elite с ножами">
+                            <small class="form-hint">Придумайте краткое и привлекательное название</small>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2><i class="fas fa-info-circle"></i> Описание аккаунта</h2>
+                        
+                        <div class="form-group">
+                            <label for="account-description">Подробное описание *</label>
+                            <textarea id="account-description" required class="form-control" rows="5"
+                                      placeholder="Подробно опишите аккаунт:
+• Уровень и прогресс
+• Ценные предметы и скины
+• Достижения и награды
+• Дополнительная информация"></textarea>
+                            <small class="form-hint">Чем подробнее описание, тем быстрее продажа</small>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="account-level">Уровень / Звание</label>
+                                <input type="text" id="account-level" class="form-control" 
+                                       placeholder="Например: 500, Global Elite, Immortal">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="account-rank">Ранг</label>
+                                <input type="text" id="account-rank" class="form-control" 
+                                       placeholder="Например: Легендарный орел, Божество">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="account-characters">Персонажи / Герои</label>
+                            <textarea id="account-characters" class="form-control" rows="3"
+                                      placeholder="Опишите доступных персонажей, их уровень, навыки..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="account-items">Предметы / Инвентарь</label>
+                            <textarea id="account-items" class="form-control" rows="4"
+                                      placeholder="Перечислите ценные предметы:
+• Ножи, перчатки, скины
+• Редкое оружие
+• Донат предметы
+• Игровая валюта"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2><i class="fas fa-dollar-sign"></i> Цена и продажа</h2>
+                        
+                        <div class="form-group">
+                            <label for="account-price">Цена продажи ($) *</label>
+                            <div class="price-input-group">
+                                <input type="number" id="account-price" required 
+                                       class="form-control" step="0.01" min="1">
+                                <span class="price-suffix">USD</span>
+                            </div>
+                            <small class="form-hint">Рекомендуемая цена: $50-500</small>
+                        </div>
+                        
+                        <div class="commission-info">
+                            <h4><i class="fas fa-percentage"></i> Комиссия системы</h4>
+                            <div class="commission-details">
+                                <p>Комиссия за продажу: <strong>10%</strong></p>
+                                <p>Минимальная выплата: <strong>$10</strong></p>
+                                <p>Выплата в течение: <strong>24 часов</strong> после продажи</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2><i class="fas fa-key"></i> Доступ к аккаунту</h2>
+                        
+                        <div class="warning-box">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p>Внимание! После подтверждения продажи доступ к аккаунту будет передан покупателю. 
+                            Убедитесь, что вы больше не нуждаетесь в этом аккаунте.</p>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="account-login">Логин / Email *</label>
+                                <input type="text" id="account-login" required class="form-control">
+                                <small class="form-hint">Логин для входа в аккаунт</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="account-password">Пароль *</label>
+                                <input type="password" id="account-password" required class="form-control">
+                                <small class="form-hint">Текущий пароль от аккаунта</small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="account-2fa">2FA / Доп. защита</label>
+                            <input type="text" id="account-2fa" class="form-control" 
+                                   placeholder="Коды 2FA, привязка телефона и т.д.">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="account-email">Почта аккаунта</label>
+                            <input type="email" id="account-email" class="form-control" 
+                                   placeholder="Email, привязанный к аккаунту">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2><i class="fas fa-shield-alt"></i> Гарантии и безопасность</h2>
+                        
+                        <div class="terms-box">
+                            <div class="terms-content">
+                                <h4>Условия продажи:</h4>
+                                <ul>
+                                    <li>Вы гарантируете, что являетесь законным владельцем аккаунта</li>
+                                    <li>Аккаунт не был украден или получен незаконным путем</li>
+                                    <li>Вы не будете пытаться восстановить доступ после продажи</li>
+                                    <li>Вся информация об аккаунте указана честно и точно</li>
+                                    <li>Вы соглашаетесь с комиссией системы в 10%</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="form-check">
+                                <input type="checkbox" id="agree-terms" required class="check-input">
+                                <label for="agree-terms">Я прочитал и согласен с условиями продажи *</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="fas fa-rocket"></i> Выставить на продажу
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="selling-tips">
+                <h3><i class="fas fa-lightbulb"></i> Советы для быстрой продажи</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <i class="fas fa-list-check"></i>
+                        <h4>Укажите все детали</h4>
+                        <p>Чем подробнее описание, тем выше доверие</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-tag"></i>
+                        <h4>Реальная цена</h4>
+                        <p>Сравните с аналогичными предложениями</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-comments"></i>
+                        <h4>Будьте на связи</h4>
+                        <p>Отвечайте на вопросы покупателей</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Playnica</h3>
+                    <p>Безопасная платформа для покупки и продажи игровых аккаунтов</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="sell.html">Продать аккаунт</a></li>
+                        <li><a href="support.html">Поддержка</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> Playnica.com</li>
+                        <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                        <li><i class="fas fa-clock"></i> Поддержка 24/7</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social-links">
+                        <a href="https://web.telegram.org/a/"><i class="fab fa-telegram"></i></a>
+                        <a href="https://vk.com/feed"><i class="fab fa-vk"></i></a>
+                        <a href="https://discord.com/"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Playnica. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+<script src="js/app.js"></script>
+</body>
+</html>

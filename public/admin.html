@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Административная панель - Playnica</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <span>Playnica</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"> Главная</a>
+                <a href="catalog.html" class="nav-link">Каталог</a>
+                <a href="sell.html" class="nav-link">Продать</a>
+                <a href="orders.html" class="nav-link">Заказы</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+                <a href="admin.html" class="nav-link admin-only">Админ</a>
+                <a href="support.html" class="nav-link">Поддержка</a>
+<div class="auth-buttons">
+    <button id="loginBtn" class="btn btn-outline">
+        <a href="auth/login.html" class="nav-link">
+    <i class="fas fa-key"></i> Вход
+        </a>
+    </button>
+     <button id="logoutBtn" class="btn btn-danger" style="display: none;">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Выход</span>
+    </button>
+</div>
+           </div>
+        </div>
+    </nav>
+
+    <main class="main-content admin-main">
+        <div class="admin-header">
+            <div class="container">
+                <h1><i class="fas fa-tachometer-alt"></i> Административная панель</h1>
+                <div class="admin-welcome">
+                    <span id="admin-username">Администратор</span>
+                    <span class="last-login">Последний вход: сегодня 10:30</span>
+                </div>
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> Дашборд
+                    </button>
+                    <button class="admin-tab" data-section="users-section">
+                        <i class="fas fa-users"></i> Пользователи
+                    </button>
+                    <button class="admin-tab" data-section="content-section">
+                        <i class="fas fa-cog"></i> Контент
+                    </button>
+                    <button class="admin-tab" data-section="orders-section">
+                        <i class="fas fa-shopping-cart"></i> Заказы
+                    </button>
+                    <button class="admin-tab" data-section="reports-section">
+                        <i class="fas fa-chart-bar"></i> Отчеты
+                    </button>
+                    <button class="admin-tab" data-section="settings-section">
+                        <i class="fas fa-sliders-h"></i> Настройки
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Дашборд -->
+            <section id="dashboard" class="admin-section active">
+                <div class="dashboard-stats">
+                    <div class="stat-card admin-stat">
+                        <div class="stat-icon total-users">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Пользователи</h3>
+                            <p class="stat-value" id="stat-total-users">0</p>
+                            <p class="stat-change positive">+5 за сегодня</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card admin-stat">
+                        <div class="stat-icon total-orders">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Заказы</h3>
+                            <p class="stat-value" id="stat-total-orders">0</p>
+                            <p class="stat-change positive">+12 за сегодня</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card admin-stat">
+                        <div class="stat-icon revenue">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Выручка</h3>
+                            <p class="stat-value" id="stat-revenue">$0</p>
+                            <p class="stat-change positive">+$450 за сегодня</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card admin-stat">
+                        <div class="stat-icon commission">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Комиссия</h3>
+                            <p class="stat-value" id="stat-commission">$0</p>
+                            <p class="stat-change positive">+$45 за сегодня</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="recent-activity admin">
+                    <div class="activity-header">
+                        <h3>Последние действия</h3>
+                        <button class="btn btn-outline btn-small">Показать все</button>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item admin">
+                            <div class="activity-icon new-user">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p>Новый пользователь <strong>Иван Иванов</strong> зарегистрировался</p>
+                                <span class="activity-time">5 минут назад</span>
+                            </div>
+                        </div>
+                        <div class="activity-item admin">
+                            <div class="activity-icon new-order">
+                                <i class="fas fa-cart-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p>Новый заказ <strong>#1001</strong> на сумму $125</p>
+                                <span class="activity-time">15 минут назад</span>
+                            </div>
+                        </div>
+                        <div class="activity-item admin">
+                            <div class="activity-icon new-account">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p>Добавлен новый аккаунт <strong>CS:GO Global Elite</strong></p>
+                                <span class="activity-time">1 час назад</span>
+                            </div>
+                        </div>
+                        <div class="activity-item admin">
+                            <div class="activity-icon dispute">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p>Открыт новый спор по заказу <strong>#998</strong></p>
+                                <span class="activity-time">2 часа назад</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3>Быстрые действия</h3>
+                    <div class="actions-grid">
+                        <button class="action-card" id="add-game-btn">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Добавить игру</span>
+                        </button>
+                        <button class="action-card" id="verify-user-btn">
+                            <i class="fas fa-user-check"></i>
+                            <span>Верификация</span>
+                        </button>
+                        <button class="action-card" id="moderate-accounts-btn">
+                            <i class="fas fa-clipboard-check"></i>
+                            <span>Модерация</span>
+                        </button>
+                        <button class="action-card" id="process-payouts-btn">
+                            <i class="fas fa-money-check-alt"></i>
+                            <span>Выплаты</span>
+                        </button>
+                        <button class="action-card" id="view-reports-btn">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>Отчеты</span>
+                        </button>
+                        <button class="action-card" id="system-settings-btn">
+                            <i class="fas fa-sliders-h"></i>
+                            <span>Настройки</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Управление пользователями -->
+            <section id="users-section" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> Управление пользователями</h2>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="user-search" placeholder="Поиск пользователей...">
+                        </div>
+                        <button class="btn btn-primary" id="add-user-btn">
+                            <i class="fas fa-user-plus"></i> Добавить пользователя
+                        </button>
+                    </div>
+                </div>
+
+                <div class="users-filters">
+                    <div class="filter-group">
+                        <label for="user-role-filter">Роль:</label>
+                        <select id="user-role-filter" class="filter-select">
+                            <option value="">Все роли</option>
+                            <option value="user">Пользователь</option>
+                            <option value="seller">Продавец</option>
+                            <option value="moderator">Модератор</option>
+                            <option value="admin">Администратор</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="user-status-filter">Статус:</label>
+                        <select id="user-status-filter" class="filter-select">
+                            <option value="">Все статусы</option>
+                            <option value="active">Активный</option>
+                            <option value="banned">Заблокирован</option>
+                            <option value="pending">На проверке</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="user-date-filter">Дата регистрации:</label>
+                        <input type="date" id="user-date-filter" class="filter-input">
+                    </div>
+                </div>
+
+                <div class="users-table-container">
+                    <table class="admin-table" id="users-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="select-all-users"></th>
+                                <th>ID</th>
+                                <th>Имя</th>
+                                <th>Email</th>
+                                <th>Роль</th>
+                                <th>Баланс</th>
+                                <th>Статус</th>
+                                <th>Регистрация</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Данные будут загружены через JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Управление контентом -->
+            <section id="content-section" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cog"></i> Управление контентом</h2>
+                    <div class="content-tabs">
+                        <button class="content-tab active" data-tab="games">
+                            <i class="fas fa-gamepad"></i> Игры
+                        </button>
+                        <button class="content-tab" data-tab="accounts">
+                            <i class="fas fa-user-circle"></i> Аккаунты
+                        </button>
+                        <button class="content-tab" data-tab="pages">
+                            <i class="fas fa-file-alt"></i> Страницы
+                        </button>
+                        <button class="content-tab" data-tab="banners">
+                            <i class="fas fa-images"></i> Баннеры
+                        </button>
+                    </div>
+                </div>
+
+                <div class="content-tab-content">
+                    <!-- Игры -->
+                    <div id="games-tab-content" class="tab-content active">
+                        <div class="tab-header">
+                            <h3>Управление играми</h3>
+                            <button class="btn btn-primary" id="add-new-game-btn">
+                                <i class="fas fa-plus"></i> Добавить игру
+                            </button>
+                        </div>
+                        
+                        <div class="games-list admin" id="games-list-admin">
+                            <!-- Игры будут загружены через JS -->
+                        </div>
+                    </div>
+
+                    <!-- Аккаунты -->
+                    <div id="accounts-tab-content" class="tab-content">
+                        <div class="tab-header">
+                            <h3>Модерация аккаунтов</h3>
+                            <div class="moderation-stats">
+                                <span class="mod-stat pending">
+                                    <i class="fas fa-clock"></i> На проверке: <strong>12</strong>
+                                </span>
+                                <span class="mod-stat rejected">
+                                    <i class="fas fa-times"></i> Отклонено: <strong>3</strong>
+                                </span>
+                                <span class="mod-stat approved">
+                                    <i class="fas fa-check"></i> Одобрено: <strong>245</strong>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="moderation-queue" id="moderation-queue">
+                            <!-- Аккаунты на модерацию -->
+                        </div>
+                    </div>
+
+                    <!-- Страницы -->
+                    <div id="pages-tab-content" class="tab-content">
+                        <div class="tab-header">
+                            <h3>Управление страницами сайта</h3>
+                            <div class="page-stats">
+                                <span>Всего страниц: <strong>5</strong></span>
+                                <span>Последнее обновление: <strong>сегодня</strong></span>
+                            </div>
+                        </div>
+                        
+                        <div id="pages-list-admin" class="pages-list">
+                            <!-- Страницы будут загружены через JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Баннеры -->
+                    <div id="banners-tab-content" class="tab-content">
+                        <div class="tab-header">
+                            <h3>Управление баннерами</h3>
+                            <button class="btn btn-primary" id="add-new-banner-btn">
+                                <i class="fas fa-plus"></i> Добавить баннер
+                            </button>
+                        </div>
+                        
+                        <div id="banners-list" class="banners-list">
+                            <!-- Баннеры будут загружены через JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Управление заказами -->
+            <section id="orders-section" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-shopping-cart"></i> Управление заказами</h2>
+                    <div class="order-stats">
+                        <div class="order-stat">
+                            <span class="stat-label">Всего:</span>
+                            <span class="stat-value" id="total-orders-count">0</span>
+                        </div>
+                        <div class="order-stat">
+                            <span class="stat-label">Сегодня:</span>
+                            <span class="stat-value" id="today-orders-count">0</span>
+                        </div>
+                        <div class="order-stat">
+                            <span class="stat-label">В ожидании:</span>
+                            <span class="stat-value" id="pending-orders-count">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="orders-filters admin">
+                    <div class="filter-group">
+                        <label for="order-type-filter">Тип:</label>
+                        <select id="order-type-filter" class="filter-select">
+                            <option value="">Все заказы</option>
+                            <option value="purchase">Покупки</option>
+                            <option value="sale">Продажи</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="order-status-filter-admin">Статус:</label>
+                        <select id="order-status-filter-admin" class="filter-select">
+                            <option value="">Все статусы</option>
+                            <option value="pending">Ожидание</option>
+                            <option value="processing">В процессе</option>
+                            <option value="completed">Завершён</option>
+                            <option value="cancelled">Отменён</option>
+                            <option value="dispute">Спор</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="order-date-range">Период:</label>
+                        <div class="date-range">
+                            <input type="date" id="order-date-from" class="filter-input">
+                            <span>-</span>
+                            <input type="date" id="order-date-to" class="filter-input">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="apply-order-filters">
+                        <i class="fas fa-filter"></i> Применить
+                    </button>
+                </div>
+
+                <div class="orders-table-container">
+                    <table class="admin-table" id="orders-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Дата</th>
+                                <th>Покупатель</th>
+                                <th>Продавец</th>
+                                <th>Игра</th>
+                                <th>Сумма</th>
+                                <th>Комиссия</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body">
+                            <!-- Данные будут загружены через JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="disputes-section">
+                    <div class="disputes-list" id="disputes-list">
+                        <!-- Споры будут загружены через JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Отчеты и аналитика -->
+            <section id="reports-section" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> Отчеты и аналитика</h2>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <h3><i class="fas fa-money-bill-wave"></i> Финансовый отчет</h3>
+                        <div class="report-stats">
+                            <div class="report-stat">
+                                <span class="stat-label">Общая выручка:</span>
+                                <span class="stat-value">$12,450</span>
+                            </div>
+                            <div class="report-stat">
+                                <span class="stat-label">Комиссия:</span>
+                                <span class="stat-value">$1,245</span>
+                            </div>
+                            <div class="report-stat">
+                                <span class="stat-label">Средний чек:</span>
+                                <span class="stat-value">$89.50</span>
+                            </div>
+                        </div>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+
+                    <div class="report-card">
+                        <h3><i class="fas fa-users"></i> Активность пользователей</h3>
+                        <div class="report-stats">
+                            <div class="report-stat">
+                                <span class="stat-label">Новые пользователи:</span>
+                                <span class="stat-value">156</span>
+                            </div>
+                            <div class="report-stat">
+                                <span class="stat-label">Активные продавцы:</span>
+                                <span class="stat-value">45</span>
+                            </div>
+                            <div class="report-stat">
+                                <span class="stat-label">Конверсия:</span>
+                                <span class="stat-value">12.5%</span>
+                            </div>
+                        </div>
+                        <canvas id="usersChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="system-metrics">
+                    <h3><i class="fas fa-server"></i> Системные метрики</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>Производительность</h4>
+                                <span class="metric-value good">98%</span>
+                            </div>
+                            <div class="metric-bar">
+                                <div class="bar-fill" style="width: 98%"></div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>Нагрузка сервера</h4>
+                                <span class="metric-value moderate">65%</span>
+                            </div>
+                            <div class="metric-bar">
+                                <div class="bar-fill" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>Свободное место</h4>
+                                <span class="metric-value good">4.2 GB</span>
+                            </div>
+                            <div class="metric-bar">
+                                <div class="bar-fill" style="width: 42%"></div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>Активные сессии</h4>
+                                <span class="metric-value">247</span>
+                            </div>
+                            <div class="metric-bar">
+                                <div class="bar-fill" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Playnica</h3>
+                    <p>Безопасная платформа для покупки и продажи игровых аккаунтов</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="sell.html">Продать аккаунт</a></li>
+                        <li><a href="support.html">Поддержка</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> Playnica.com</li>
+                        <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                        <li><i class="fas fa-clock"></i> Поддержка 24/7</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social-links">
+                        <a href="https://web.telegram.org/a/"><i class="fab fa-telegram"></i></a>
+                        <a href="https://vk.com/feed"><i class="fab fa-vk"></i></a>
+                        <a href="https://discord.com/"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Playnica. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальные окна админки -->
+    <div id="admin-modal" class="modal admin-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="admin-modal-content"></div>
+        </div>
+    </div>
+
+    <div id="user-edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Редактирование пользователя</h2>
+            <form id="user-edit-form">
+                <input type="hidden" id="edit-user-id">
+                
+                <div class="form-group">
+                    <label for="edit-username">Имя пользователя</label>
+                    <input type="text" id="edit-username" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-email">Email</label>
+                    <input type="email" id="edit-email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-role">Роль</label>
+                    <select id="edit-role" class="form-control" required>
+                        <option value="user">Пользователь</option>
+                        <option value="seller">Продавец</option>
+                        <option value="moderator">Модератор</option>
+                        <option value="admin">Администратор</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-balance">Баланс ($)</label>
+                    <input type="number" id="edit-balance" class="form-control" step="0.01">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-status">Статус</label>
+                    <select id="edit-status" class="form-control">
+                        <option value="active">Активный</option>
+                        <option value="banned">Заблокирован</option>
+                        <option value="pending">На проверке</option>
+                    </select>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <button type="button" class="btn btn-danger" id="delete-user-btn">Удалить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="game-edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Добавить игру</h2>
+            <form id="game-edit-form">
+                <input type="hidden" id="edit-game-id">
+                
+                <div class="form-group">
+                    <label for="edit-game-name">Название игры</label>
+                    <input type="text" id="edit-game-name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-game-description">Описание</label>
+                    <textarea id="edit-game-description" class="form-control" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-game-image">URL изображения</label>
+                    <input type="url" id="edit-game-image" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-game-category">Категория</label>
+                    <select id="edit-game-category" class="form-control">
+                        <option value="mmorpg">MMORPG</option>
+                        <option value="shooter">Шутер</option>
+                        <option value="moba">MOBA</option>
+                        <option value="battle_royale">Королевская битва</option>
+                        <option value="sandbox">Песочница</option>
+                        <option value="strategy">Стратегия</option>
+                    </select>
+                </div>
+                
+                <div class="form-check">
+                    <input type="checkbox" id="edit-game-active" checked>
+                    <label for="edit-game-active">Активна</label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Сохранить игру</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно редактора страниц -->
+    <div id="page-editor-modal" class="modal">
+        <div class="modal-content" style="max-width: 90%; height: 90vh;">
+            <span class="close-modal">&times;</span>
+            <h2>Редактор страницы</h2>
+            <div style="display: flex; gap: 20px; height: calc(100% - 100px);">
+                <div style="flex: 1;">
+                    <h3>HTML код</h3>
+                    <textarea id="page-editor" style="width: 100%; height: 100%; font-family: monospace;"></textarea>
+                </div>
+                <div style="flex: 1;">
+                    <h3>Предпросмотр</h3>
+                    <iframe id="page-preview" style="width: 100%; height: 100%; border: 1px solid #444; background: white;"></iframe>
+                </div>
+            </div>
+            <div style="margin-top: 20px; text-align: right;">
+                <button class="btn btn-outline" onclick="previewPage()">Предпросмотр</button>
+                <button class="btn btn-primary" onclick="savePage()">Сохранить страницу</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="app.js"></script>
+    <script src="server.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        // Минимальная инициализация админ-панели
+        document.addEventListener('DOMContentLoaded', function() {
+            // Проверка авторизации
+            const userStr = localStorage.getItem('user');
+            if (!userStr) {
+                window.location.href = 'admin-auth.html';
+                return;
+            }
+            
+            try {
+                const user = JSON.parse(userStr);
+                if (user.role !== 'admin') {
+                    window.location.href = 'index.html';
+                    return;
+                }
+                
+                // Обновляем имя администратора
+                const adminName = document.getElementById('admin-username');
+                if (adminName) {
+                    adminName.textContent = user.username;
+                }
+                
+                // Инициализация вкладок
+                const tabs = document.querySelectorAll('.admin-tab');
+                const sections = document.querySelectorAll('.admin-section');
+                
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', function() {
+                        const target = this.dataset.section;
+                        
+                        // Обновляем активный таб
+                        tabs.forEach(t => t.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Показываем целевую секцию
+                        sections.forEach(section => {
+                            section.classList.remove('active');
+                            if (section.id === target) {
+                                section.classList.add('active');
+                            }
+                        });
+                    });
+                });
+                
+                // Инициализация вкладок контента
+                const contentTabs = document.querySelectorAll('.content-tab');
+                const contentTabContents = document.querySelectorAll('.tab-content');
+                
+                contentTabs.forEach(tab => {
+                    tab.addEventListener('click', function() {
+                        const target = this.dataset.tab;
+                        
+                        // Обновляем активный таб
+                        contentTabs.forEach(t => t.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Показываем целевой контент
+                        contentTabContents.forEach(content => {
+                            content.classList.remove('active');
+                            if (content.id === `${target}-tab-content`) {
+                                content.classList.add('active');
+                            }
+                        });
+                    });
+                });
+                
+                // Загрузка пользователей при открытии вкладки
+                document.getElementById('users-section')?.addEventListener('click', loadUsers);
+                
+                // Обработчики для кнопок быстрых действий
+                document.getElementById('add-game-btn')?.addEventListener('click', () => {
+                    showGameEditor();
+                });
+                
+                document.getElementById('verify-user-btn')?.addEventListener('click', () => {
+                    alert('Функция верификации пользователей');
+                });
+                
+                document.getElementById('moderate-accounts-btn')?.addEventListener('click', () => {
+                    document.querySelector('.admin-tab[data-section="content-section"]')?.click();
+                });
+                
+                document.getElementById('process-payouts-btn')?.addEventListener('click', () => {
+                    alert('Функция обработки выплат');
+                });
+                
+                document.getElementById('view-reports-btn')?.addEventListener('click', () => {
+                    document.querySelector('.admin-tab[data-section="reports-section"]')?.click();
+                });
+                
+                document.getElementById('system-settings-btn')?.addEventListener('click', () => {
+                    document.querySelector('.admin-tab[data-section="settings-section"]')?.click();
+                });
+                
+                // Кнопка выхода
+                const logoutBtn = document.getElementById('logoutBtn');
+                if (logoutBtn) {
+                    logoutBtn.addEventListener('click', function() {
+                        if (confirm('Выйти из административной панели?')) {
+                            localStorage.removeItem('user');
+                            localStorage.removeItem('token');
+                            window.location.href = 'admin-auth.html';
+                        }
+                    });
+                }
+                
+                // Закрытие модальных окон
+                document.querySelectorAll('.close-modal').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        this.closest('.modal').style.display = 'none';
+                    });
+                });
+                
+                // Закрытие по клику вне модального окна
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.addEventListener('click', function(e) {
+                        if (e.target === this) {
+                            this.style.display = 'none';
+                        }
+                    });
+                });
+                
+            } catch (error) {
+                console.error('Ошибка инициализации админ-панели:', error);
+                window.location.href = 'admin-auth.html';
+            }
+        });
+        
+        // Функция загрузки пользователей
+        async function loadUsers() {
+            try {
+                const userStr = localStorage.getItem('user');
+                if (!userStr) return;
+                
+                const user = JSON.parse(userStr);
+                const response = await fetch('/api/admin/users', {
+                    headers: {
+                        'Authorization': localStorage.getItem('token') || '',
+                        'User-ID': user.id
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    updateUsersTable(data.users);
+                } else {
+                    showNotification('Ошибка загрузки пользователей', 'error');
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки пользователей:', error);
+                showNotification('Ошибка соединения с сервером', 'error');
+            }
+        }
+        
+        function updateUsersTable(users) {
+            const tbody = document.getElementById('users-table-body');
+            if (!tbody || !users) return;
+            
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td><input type="checkbox" class="user-checkbox" value="${user.id}"></td>
+                    <td>${user.id}</td>
+                    <td>${user.username}</td>
+                    <td>${user.email}</td>
+                    <td><span class="role-badge ${user.role}">${user.role}</span></td>
+                    <td>$${user.balance || '0.00'}</td>
+                    <td>
+                        <span class="status-badge ${user.status || 'active'}">
+                            ${user.status === 'banned' ? 'Заблокирован' : 
+                              user.status === 'pending' ? 'На проверке' : 'Активен'}
+                        </span>
+                    </td>
+                    <td>${new Date(user.created_at).toLocaleDateString('ru-RU')}</td>
+                    <td>
+                        <button class="btn-action edit-user" data-id="${user.id}" 
+                                onclick="editUser('${user.id}')" title="Редактировать">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-action block-user" data-id="${user.id}" 
+                                onclick="toggleUserBlock('${user.id}', ${user.status === 'banned'})"
+                                title="${user.status === 'banned' ? 'Разблокировать' : 'Заблокировать'}">
+                            <i class="fas ${user.status === 'banned' ? 'fa-unlock' : 'fa-ban'}"></i>
+                        </button>
+                        <button class="btn-action delete-user" data-id="${user.id}" 
+                                onclick="deleteUser('${user.id}')" title="Удалить">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // Глобальные функции для кнопок
+        window.editUser = function(userId) {
+            alert('Редактирование пользователя ' + userId + '\n\nЭта функция в разработке');
+        };
+        
+        window.toggleUserBlock = function(userId, isBlocked) {
+            const action = isBlocked ? 'разблокировать' : 'заблокировать';
+            const reason = prompt(`Причина для ${action} пользователя:`);
+            if (reason !== null) {
+                showNotification(`${action.charAt(0).toUpperCase() + action.slice(1)} пользователя ${userId}`, 'info');
+                // Здесь будет AJAX запрос
+            }
+        };
+        
+        window.deleteUser = function(userId) {
+            if (confirm('Удалить этого пользователя?')) {
+                showNotification('Удаление пользователя ' + userId, 'info');
+                // Здесь будет AJAX запрос
+            }
+        };
+        
+        window.showGameEditor = function() {
+            const modal = document.getElementById('game-edit-modal');
+            if (modal) {
+                modal.style.display = 'block';
+            }
+        };
+        
+        window.previewPage = function() {
+            const editor = document.getElementById('page-editor');
+            const preview = document.getElementById('page-preview');
+            
+            if (editor && preview) {
+                const content = editor.value;
+                preview.srcdoc = content;
+            }
+        };
+        
+        window.savePage = async function() {
+            const modal = document.getElementById('page-editor-modal');
+            const pageName = modal.dataset.editingPage;
+            const editor = document.getElementById('page-editor');
+            
+            if (!pageName || !editor) return;
+            
+            showNotification('Сохранение страницы ' + pageName, 'info');
+            modal.style.display = 'none';
+        };
+        
+        // Уведомления
+        window.showNotification = function(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+                <button class="notification-close" onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            document.body.appendChild(notification);
+            setTimeout(() => notification.classList.add('show'), 10);
+            setTimeout(() => notification.remove(), 5000);
+        };
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>

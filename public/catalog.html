@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог аккаунтов</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <span>Playnica</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"> Главная</a>
+                <a href="catalog.html" class="nav-link">Каталог</a>
+                <a href="sell.html" class="nav-link">Продать</a>
+                <a href="orders.html" class="nav-link">Заказы</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+                <a href="admin.html" class="nav-link admin-only">Админ</a>
+                <a href="support.html" class="nav-link">Поддержка</a>
+<div class="auth-buttons">
+    <button id="loginBtn" class="btn btn-outline">
+        <a href="auth/login.html" class="nav-link">
+    <i class="fas fa-key"></i> Вход
+        </a>
+    </button>
+     <button id="logoutBtn" class="btn btn-danger" style="display: none;">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Выход</span>
+    </button>
+</div>
+           </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="catalog-header">
+            <div class="container">
+                <h1>Каталог игровых аккаунтов</h1>
+                <p>Найдите идеальный аккаунт для вашей любимой игры</p>
+            </div>
+        </div>
+
+        
+
+                <!-- Основной контент -->
+                <div class="catalog-content">
+                  <div class="accounts-container">
+                     <div class="accounts-grid" id="accounts-list">
+                            <!-- Примеры аккаунтов для добавленных игр -->
+                            <!-- Аккаунт 1: VALORANT -->
+                            <div class="account-card" data-game="valorant" data-price="120" data-level="150" data-status="available">
+                                <div class="account-badge">Хит</div>
+                                <div class="account-image">
+                                    <img src="images/valorant.webp" alt="VALORANT Аккаунт">
+                                    <div class="game-logo">V</div>
+                                </div>
+                                <div class="account-info">
+                                    <div class="game-title">VALORANT</div>
+                                    <h3>Аккаунт Radiant 350+ скинов</h3>
+                                    <p class="account-desc">Ранг: Radiant, 356 скинов, все агенты разблокированы</p>
+                                    <div class="account-meta">
+                                        <span><i class="fas fa-user"></i> Уровень 150</span>
+                                        <span><i class="fas fa-calendar"></i> 2 года</span>
+                                    </div>
+                                    <div class="account-price">
+                                        <strong>1200 руб.</strong>
+                                        <button class="btn btn-primary btn-sm">Купить</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Аккаунт 2: Counter-Strike 2 -->
+                            <div class="account-card" data-game="cs2" data-price="75" data-level="40" data-status="available">
+                                <div class="account-image">
+                                    <img src="images/Counter-Strike.jpg" alt="CS2 Аккаунт">
+                                    <div class="game-logo">CS2</div>
+                                </div>
+                                <div class="account-info">
+                                    <div class="game-title">Counter-Strike 2</div>
+                                    <h3>Global Elite с ножами</h3>
+                                    <p class="account-desc">Ранг: Global Elite, нож Butterfly, 25 скинов премиум</p>
+                                    <div class="account-meta">
+                                        <span><i class="fas fa-user"></i> Уровень 40</span>
+                                        <span><i class="fas fa-calendar"></i> 3 года</span>
+                                    </div>
+                                    <div class="account-price">
+                                        <strong>750 руб.</strong>
+                                        <button class="btn btn-primary btn-sm">Купить</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Аккаунт 3: Dota 2 -->
+                            <div class="account-card" data-game="dota2" data-price="60" data-level="100" data-status="available">
+                                <div class="account-image">
+                                    <img src="images/Dota 2.webp" alt="Dota 2 Аккаунт">
+                                    <div class="game-logo">D2</div>
+                                </div>
+                                <div class="account-info">
+                                    <div class="game-title">Dota 2</div>
+                                    <h3>Immortal 5000+ MMR</h3>
+                                    <p class="account-desc">Ранг: Immortal, 5000+ MMR, 300+ предметов</p>
+                                    <div class="account-meta">
+                                        <span><i class="fas fa-user"></i> Уровень 100</span>
+                                        <span><i class="fas fa-calendar"></i> 4 года</span>
+                                    </div>
+                                    <div class="account-price">
+                                        <strong>6000 руб.</strong>
+                                        <button class="btn btn-primary btn-sm">Купить</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Аккаунт 4: Genshin Impact -->
+                            <div class="account-card" data-game="genshin" data-price="150" data-level="55" data-status="reserved">
+                                <div class="account-badge">Резерв</div>
+                                <div class="account-image">
+                                    <img src="images/genshin impact.jpg" alt="Genshin Impact Аккаунт">
+                                    <div class="game-logo">GI</div>
+                                </div>
+                                <div class="account-info">
+                                    <div class="game-title">Genshin Impact</div>
+                                    <h3>AR 55 со всеми лимитами</h3>
+                                    <p class="account-desc">AR 55, 15 легендарных персонажей, 8 легендарных оружий</p>
+                                    <div class="account-meta">
+                                        <span><i class="fas fa-user"></i> AR 55</span>
+                                        <span><i class="fas fa-calendar"></i> 1 год</span>
+                                    </div>
+                                    <div class="account-price">
+                                        <strong>1500 руб.</strong>
+                                        <span class="reserved-text">Зарезервирован</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Аккаунт 5: World of Tanks -->
+                            <div class="account-card" data-game="wot" data-price="45" data-level="15" data-status="available">
+                                <div class="account-image">
+                                    <img src="images/world of tanks.jpg" alt="World of Tanks Аккаунт">
+                                    <div class="game-logo">WoT</div>
+                                </div>
+                                <div class="account-info">
+                                    <div class="game-title">World of Tanks</div>
+                                    <h3>Аккаунт с 50+ премиум танками</h3>
+                                    <p class="account-desc">WN8: 2500+, 54 премиум танка, 25к золота</p>
+                                    <div class="account-meta">
+                                        <span><i class="fas fa-user"></i> Уровень 15</span>
+                                        <span><i class="fas fa-calendar"></i> 5 лет</span>
+                                    </div>
+                                    <div class="account-price">
+                                        <strong>4500 руб.</strong>
+                                        <button class="btn btn-primary btn-sm">Купить</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Дополнительные аккаунты для других игр -->
+                            <!-- ... остальные аккаунты из оригинального кода ... -->
+                        </div>
+                        
+                        
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Playnica</h3>
+                    <p>Безопасная платформа для покупки и продажи игровых аккаунтов</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="sell.html">Продать аккаунт</a></li>
+                        <li><a href="support.html">Поддержка</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> Playnica.com</li>
+                        <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                        <li><i class="fas fa-clock"></i> Поддержка 24/7</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social-links">
+                        <a href="https://web.telegram.org/a/"><i class="fab fa-telegram"></i></a>
+                        <a href="https://vk.com/feed"><i class="fab fa-vk"></i></a>
+                        <a href="https://discord.com/"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Playnica. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+<script src="js/app.js"></script>
+</body>
+</html>

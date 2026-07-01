@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои заказы - Playnica</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <span>Playnica</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"> Главная</a>
+                <a href="catalog.html" class="nav-link">Каталог</a>
+                <a href="sell.html" class="nav-link">Продать</a>
+                <a href="orders.html" class="nav-link">Заказы</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+                <a href="admin.html" class="nav-link admin-only">Админ</a>
+                <a href="support.html" class="nav-link">Поддержка</a>
+<div class="auth-buttons">
+    <button id="loginBtn" class="btn btn-outline">
+        <a href="auth/login.html" class="nav-link">
+    <i class="fas fa-key"></i> Вход
+        </a>
+    </button>
+     <button id="logoutBtn" class="btn btn-danger" style="display: none;">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Выход</span>
+    </button>
+</div>
+           </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="orders-header">
+            <div class="container">
+                <h1><i class="fas fa-shopping-cart"></i> Мои заказы</h1>
+                <p>История покупок и продаж ваших аккаунтов</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="orders-tabs">
+                <button class="orders-tab active" data-tab="purchases">
+                    <i class="fas fa-download"></i> Покупки и продажи
+                    <span class="tab-badge" id="purchases-count">0</span>
+                </button>
+            </div>
+
+            <div class="orders-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Всего потрачено</h3>
+                        <p class="stat-value" id="total-spent">$0.00</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Всего заработано</h3>
+                        <p class="stat-value" id="total-earned">$0.00</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Успешных сделок</h3>
+                        <p class="stat-value" id="successful-orders">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Средняя оценка</h3>
+                        <p class="stat-value" id="average-rating">0.0</p>
+                    </div>
+                </div>
+            </div>
+
+        
+
+            <!-- Контейнер для заказов -->
+            <div class="orders-container">
+                <!-- Вкладка Покупки -->
+                <div id="purchases-tab" class="orders-tab-content active">
+                    <h2 class="tab-title">История покупок</h2>
+                    <div class="orders-list" id="purchases-list">
+                        <div class="empty-state">
+                            <i class="fas fa-shopping-cart"></i>
+                            <h3>Покупок пока нет</h3>
+                            <p>Найдите интересные аккаунты в <a href="catalog.html">каталоге</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Вкладка Продажи -->
+                <div id="sales-tab" class="orders-tab-content">
+                    <h2 class="tab-title">История продаж</h2>
+                    <div class="orders-list" id="sales-list">
+                        <div class="empty-state">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Продаж пока нет</h3>
+                            <p><a href="sell.html">Продайте свой аккаунт</a> и начните зарабатывать</p>
+                        </div>
+                    </div>
+                </div>
+
+                
+
+            <!-- Шаблон заказа -->
+            <template id="order-template">
+                <div class="order-card">
+                    <div class="order-header">
+                        <div class="order-id">
+                            <span class="order-label">Заказ #</span>
+                            <span class="order-value" data-field="id"></span>
+                        </div>
+                        <div class="order-status">
+                            <span class="status-badge" data-field="status"></span>
+                        </div>
+                        <div class="order-date">
+                            <i class="far fa-calendar"></i>
+                            <span data-field="date"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="order-body">
+                        <div class="order-game">
+                            <div class="game-icon">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <div class="game-info">
+                                <h4 data-field="game_name"></h4>
+                                <p class="account-title" data-field="account_title"></p>
+                            </div>
+                        </div>
+                        
+                        <div class="order-parties">
+                            <div class="party buyer">
+                                <span class="party-label">Покупатель:</span>
+                                <span class="party-name" data-field="buyer_name"></span>
+                            </div>
+                            <div class="party seller">
+                                <span class="party-label">Продавец:</span>
+                                <span class="party-name" data-field="seller_name"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="order-details">
+                            <div class="detail">
+                                <span class="detail-label">Цена:</span>
+                                <span class="detail-value price" data-field="price"></span>
+                            </div>
+                            <div class="detail">
+                                <span class="detail-label">Комиссия:</span>
+                                <span class="detail-value" data-field="commission"></span>
+                            </div>
+                            <div class="detail">
+                                <span class="detail-label">К выплате:</span>
+                                <span class="detail-value payout" data-field="payout"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="order-credentials" style="display: none;">
+                            <div class="credentials-header">
+                                <h5><i class="fas fa-key"></i> Данные для входа</h5>
+                                <button class="btn-copy" data-type="all">
+                                    <i class="far fa-copy"></i> Копировать всё
+                                </button>
+                            </div>
+                            <div class="credentials-data">
+                                <div class="credential">
+                                    <span>Логин:</span>
+                                    <code data-field="login"></code>
+                                    <button class="btn-copy-small" data-type="login">
+                                        <i class="far fa-copy"></i>
+                                    </button>
+                                </div>
+                                <div class="credential">
+                                    <span>Пароль:</span>
+                                    <code data-field="password"></code>
+                                    <button class="btn-copy-small" data-type="password">
+                                        <i class="far fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-footer">
+                        <div class="order-actions">
+                            <button class="btn btn-outline btn-small show-credentials">
+                                <i class="fas fa-eye"></i> Показать данные
+                            </button>
+                            <button class="btn btn-primary btn-small open-chat">
+                                <i class="fas fa-comment"></i> Чат
+                            </button>
+                            <button class="btn btn-success btn-small leave-review" style="display: none;">
+                                <i class="fas fa-star"></i> Оставить отзыв
+                            </button>
+                            <button class="btn btn-danger btn-small open-dispute" style="display: none;">
+                                <i class="fas fa-exclamation-triangle"></i> Открыть спор
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Шаблон отзыва -->
+            <template id="review-template">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <i class="fas fa-user-circle"></i>
+                            <span data-field="reviewer_name"></span>
+                        </div>
+                        <div class="review-rating">
+                            <div class="stars" data-field="rating"></div>
+                            <span class="review-date" data-field="date"></span>
+                        </div>
+                    </div>
+                    <div class="review-body">
+                        <p data-field="comment"></p>
+                    </div>
+                </div>
+            </template>
+
+        
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Playnica</h3>
+                    <p>Безопасная платформа для покупки и продажи игровых аккаунтов</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="sell.html">Продать аккаунт</a></li>
+                        <li><a href="support.html">Поддержка</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> Playnica.com</li>
+                        <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                        <li><i class="fas fa-clock"></i> Поддержка 24/7</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social-links">
+                        <a href="https://web.telegram.org/a/"><i class="fab fa-telegram"></i></a>
+                        <a href="https://vk.com/feed"><i class="fab fa-vk"></i></a>
+                        <a href="https://discord.com/"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Playnica. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="review-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Оставить отзыв</h2>
+            <form id="review-form">
+                <input type="hidden" id="review-order-id">
+                
+                <div class="form-group">
+                    <label>Оценка:</label>
+                    <div class="rating-stars">
+                        <i class="far fa-star" data-rating="1"></i>
+                        <i class="far fa-star" data-rating="2"></i>
+                        <i class="far fa-star" data-rating="3"></i>
+                        <i class="far fa-star" data-rating="4"></i>
+                        <i class="far fa-star" data-rating="5"></i>
+                    </div>
+                    <input type="hidden" id="review-rating" value="5">
+                </div>
+                
+                <div class="form-group">
+                    <label for="review-comment">Комментарий:</label>
+                    <textarea id="review-comment" class="form-control" rows="4" 
+                              placeholder="Расскажите о вашем опыте..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Отправить отзыв</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="dispute-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Открыть спор</h2>
+            <form id="dispute-form">
+                <input type="hidden" id="dispute-order-id">
+                
+                <div class="form-group">
+                    <label>Причина спора:</label>
+                    <select id="dispute-reason" class="form-control" required>
+                        <option value="">Выберите причину</option>
+                        <option value="wrong_credentials">Неверные данные для входа</option>
+                        <option value="account_banned">Аккаунт забанен</option>
+                        <option value="not_as_described">Не соответствует описанию</option>
+                        <option value="seller_not_responding">Продавец не отвечает</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dispute-description">Подробное описание:</label>
+                    <textarea id="dispute-description" class="form-control" rows="5" required
+                              placeholder="Опишите проблему подробно..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dispute-evidence">Доказательства (ссылки на скриншоты):</label>
+                    <input type="text" id="dispute-evidence" class="form-control" 
+                           placeholder="Ссылки на изображения...">
+                </div>
+                
+                <div class="dispute-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>Спор будет рассмотрен администрацией в течение 24 часов. 
+                    Пожалуйста, предоставьте как можно больше доказательств.</p>
+                </div>
+                
+                <button type="submit" class="btn btn-danger btn-block">Открыть спор</button>
+            </form>
+        </div>
+    </div>
+<script src="js/app.js"></script>
+</body>
+</html>
